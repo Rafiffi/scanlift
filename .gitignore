@@ -1,0 +1,16 @@
+*.egg-info/
+__pycache__/
+.venv*/
+*.py[cod]
+dist/
+build/
+*.env
+.env*
+.pypirc
+.coverage
+.pytest_cache/
+.ruff_cache/
+out/
+b3-*/
+revised_1_8q.csv
+data.csv

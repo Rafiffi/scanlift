@@ -1,0 +1,99 @@
+{
+  "sha256_csv": "fdbb3a58392a2e4eaca14fb6c12f9d7231c037c6e3bee9337cda6baa63eb91a6",
+  "podzialy": 1000,
+  "min_lisc": 5,
+  "filtry": {
+    "wiersze_csv": 434,
+    "p5": 16.02356601,
+    "p100": 318.5677083,
+    "regula": "p5 < sales_per_ret < p100, percentyle Hazena z całego CSV",
+    "pozostalo": 411,
+    "produkty": 56,
+    "Q1_Q4": 197,
+    "Q5_Q8": 214,
+    "bez_Q1_Q4_po_filtrze": [
+      13,
+      31
+    ]
+  },
+  "seed_podzialy": 20261224,
+  "seed_kody": 88017,
+  "dobor": "Losowanie każdego rzeczywistego ID z prawdopodobieństwem 0,4. Test obejmuje jego Q5–Q8.",
+  "kody": "Cztery N(0,1) na produkt, stałe w obrębie podziału, losowane ponownie w każdym podziale.",
+  "wyniki": {
+    "wczesne_kwartaly_w_treningu": {
+      "rynek": {
+        "fMRI_lepsze_niz_ten_model": 839,
+        "percentyle_2.5_97.5_RMSE_fMRI_minus_ten_model": [
+          -0.19269044077864048,
+          0.06643396625730756
+        ],
+        "srednie_RMSE_dystrybucja_sprzedaz": [
+          1.3426158830253367,
+          0.4288220848175609
+        ],
+        "zmniejszenie_RMSE_proc": [
+          0.0,
+          0.0
+        ],
+        "wygrane_sprzedaz": 0,
+        "percentyle_2.5_97.5_zmniejszenia_sprzedaz": [
+          0.0,
+          0.0
+        ]
+      },
+      "fMRI": {
+        "fMRI_lepsze_niz_ten_model": 0,
+        "percentyle_2.5_97.5_RMSE_fMRI_minus_ten_model": [
+          0.0,
+          0.0
+        ],
+        "srednie_RMSE_dystrybucja_sprzedaz": [
+          1.2987462735934148,
+          0.3644844975985105
+        ],
+        "zmniejszenie_RMSE_proc": [
+          3.2674728480844406,
+          15.00332876895143
+        ],
+        "wygrane_sprzedaz": 839,
+        "percentyle_2.5_97.5_zmniejszenia_sprzedaz": [
+          -17.33596221749904,
+          41.66786523009304
+        ]
+      },
+      "losowe_cechy": {
+        "fMRI_lepsze_niz_ten_model": 516,
+        "percentyle_2.5_97.5_RMSE_fMRI_minus_ten_model": [
+          -0.13968116208121467,
+          0.13247924353807802
+        ],
+        "srednie_RMSE_dystrybucja_sprzedaz": [
+          1.3584076897088138,
+          0.3686529208110149
+        ],
+        "zmniejszenie_RMSE_proc": [
+          -1.176196921482342,
+          14.03126521157242
+        ],
+        "wygrane_sprzedaz": 808,
+        "percentyle_2.5_97.5_zmniejszenia_sprzedaz": [
+          -23.29872628782552,
+          40.46990243174397
+        ]
+      }
+    }
+  },
+  "produkty_testowane": 56,
+  "wiersze_testowe_z_powtorzeniami": 85787,
+  "podzialy_testowe_na_produkt_min_max": [
+    365,
+    429
+  ],
+  "miara": "Wektor MSE uśrednia kwadraty błędów log(sales_per_ret) w obrębie produktu po wierszach testowych i powtórzeniach.",
+  "ograniczenia": [
+    "Filtr sprzedaży obejmuje wynik testowy. Cena, promocja i reszta z log(ret.frac) dotyczą ocenianego kwartału.",
+    "Trening obejmuje wczesne wiersze produktów testowanych oraz także późniejsze daty innych produktów.",
+    "Średnie RMSE, wygrane i percentyle opisują współzależne podziały. Percentyle nie są przedziałami ufności."
+  ]
+}
